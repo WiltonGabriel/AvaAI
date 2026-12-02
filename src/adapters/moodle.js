@@ -143,17 +143,21 @@
         const opt = qData.options[idx];
         if (!opt) continue;
         opt.row.classList.add('ava-ai-correct-option');
-        if (autoSelect && !opt.input.checked) {
-          opt.input.click();
+        if (autoSelect) {
+          if (!opt.input.checked) {
+            opt.input.click();
+          }
           if (!opt.input.checked) {
             opt.input.checked = true;
-            opt.input.dispatchEvent(new Event('change', { bubbles: true }));
           }
+          opt.input.dispatchEvent(new Event('change', { bubbles: true }));
         }
       }
     },
     getNextButton(doc) {
-      return doc.querySelector('#mod_quiz-next-nav, form#responseform input[name="next"], .submitbtns input[type="submit"]');
+      return doc.querySelector(
+        '#mod_quiz-next-nav, form#responseform input[name="next"], form#responseform button[name="next"], .submitbtns input.mod_quiz-next-nav, .submitbtns button.mod_quiz-next-nav'
+      );
     },
   };
 

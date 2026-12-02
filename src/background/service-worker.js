@@ -56,7 +56,8 @@ async function resolveImages(rawImages = []) {
 async function handleGetAnswer(request, sender) {
   const settings = await chrome.storage.sync.get(['geminiApiKey', 'openAiApiKey', 'geminiModel']);
   const modelType = request.modelType;
-  const resolvedImages = modelType === 'chatgpt-web' ? [] : await resolveImages(request.images || []);
+  const isWebProvider = modelType === 'chatgpt-web' || modelType === 'gemini-web';
+  const resolvedImages = isWebProvider ? [] : await resolveImages(request.images || []);
   const hasImages = resolvedImages.length > 0;
 
   let prompt;
@@ -94,6 +95,14 @@ async function handleGetAnswer(request, sender) {
     });
   } else if (modelType === 'chatgpt-web') {
     rawText = await AvaWebAiProvider.ask({
+      target: 'chatgpt',
+      prompt,
+      windowId: sender.tab && sender.tab.windowId,
+      originTabId: sender.tab && sender.tab.id,
+    });
+  } else if (modelType === 'gemini-web') {
+    rawText = await AvaWebAiProvider.ask({
+      target: 'gemini',
       prompt,
       windowId: sender.tab && sender.tab.windowId,
       originTabId: sender.tab && sender.tab.id,

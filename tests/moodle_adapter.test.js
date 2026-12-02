@@ -131,3 +131,25 @@ test('media.extractImagesFromElements skips aria-hidden or small icons', async (
     const imgs = await globalThis.AvaMedia.extractImagesFromElements([smallIcon, hiddenIcon], { minSize: 48 });
     assert.deepEqual(imgs, []);
 });
+
+test('moodleAdapter.getNextButton targets next navigation and ignores previous', () => {
+    let queriedSelector = '';
+    const prevOnlyDoc = {
+        querySelector(sel) {
+            queriedSelector = sel;
+            return null;
+        }
+    };
+    assert.equal(moodleAdapter.getNextButton(prevOnlyDoc), null);
+    assert.equal(queriedSelector.includes('previous'), false);
+    assert.equal(queriedSelector.includes('input[type="submit"]'), false);
+    assert.match(queriedSelector, /#mod_quiz-next-nav/);
+    assert.match(queriedSelector, /input\[name="next"\]/);
+});
+
+test('AvaWebAiProvider exposes chatgpt and gemini web targets', () => {
+    const webAi = require('../src/providers/web-ai.js');
+    assert.equal(typeof webAi.ask, 'function');
+    assert.equal(webAi.TARGETS.chatgpt.url, 'https://chatgpt.com/');
+    assert.equal(webAi.TARGETS.gemini.url, 'https://gemini.google.com/app');
+});

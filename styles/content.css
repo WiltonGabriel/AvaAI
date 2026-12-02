@@ -22,6 +22,52 @@
 .ava-ai-btn-gemini { top: 100px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
 .ava-ai-btn-gpt { top: 152px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
 .ava-ai-btn-webai { top: 204px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.ava-ai-btn-auto { top: 256px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+.ava-ai-btn-auto.is-running { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+.ava-ai-menu {
+  position: fixed;
+  right: 72px;
+  z-index: 10002;
+  min-width: 175px;
+  background: #1f2937;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ava-ai-menu-title {
+  font-size: 11px;
+  color: #9ca3af;
+  padding: 4px 8px 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ava-ai-menu-item {
+  width: 100%;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ava-ai-menu-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
 
 .ava-ai-suggestion-banner {
   background: #dcfce7;

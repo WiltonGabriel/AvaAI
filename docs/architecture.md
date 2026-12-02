@@ -15,12 +15,12 @@ src/
 ├── providers/
 │   ├── gemini.js         # Chamada à API Gemini (texto + imagens inline)
 │   ├── openai.js         # Chamada à API OpenAI Chat Completions (texto + image_url)
-│   └── web-ai.js         # Automação via aba web do ChatGPT (sem chave de API)
+│   └── web-ai.js         # Automação via aba web do ChatGPT ou Gemini Web (sem chave de API)
 ├── background/
 │   └── service-worker.js # Roteamento de mensagens runtime para os provedores
 ├── content/
-│   ├── ui.js             # Toolbar flutuante, toasts e banners de sugestão
-│   └── runner.js         # Orquestração da página, estado persistente e navegação
+│   ├── ui.js             # Toolbar flutuante (4 botões + menus), toasts e banners
+│   └── runner.js         # Orquestração da página, pausas cadenciadas e navegação
 └── popup/
     ├── popup.html        # Formulário de configuração
     └── popup.js          # Leitura/gravação em chrome.storage.sync
@@ -29,12 +29,12 @@ src/
 ## Fluxo de execução
 
 1. `runner.js` resolve o adaptador ativo via `AvaAdapters.resolve(window.location, document)`.
-2. Em páginas de tentativa (`isQuestionPage`), `AvaUI.mountToolbar` injeta os 3 botões de provedor (**Gemini**, **GPT** e **Web AI / ChatGPT**). O modo de operação (`suggest`, `auto_fill` ou `auto_solve`) e as chaves de API são lidos de `chrome.storage.sync`.
+2. Em páginas de tentativa (`isQuestionPage`), `AvaUI.mountToolbar` injeta 4 botões flutuantes: **Gemini**, **GPT**, **Web AI** (menu entre `ChatGPT Web` e `Gemini Web`) e **Auto** (menu para iniciar o modo `auto_solve` escolhendo `Gemini (API)`, `ChatGPT (API)`, `Gemini Web` ou `ChatGPT Web`). O modo padrão dos botões diretos e as chaves de API são lidos de `chrome.storage.sync`.
 3. Ao acionar um provedor (ou na execução automática ao abrir a página, se habilitada), `runner.js` coleta as questões via `adapter.getQuestions(document)` e imagens via `adapter.extractImages(qData)`.
 4. `runner.js` envia `chrome.runtime.sendMessage({ action: 'getAnswer', ... })` com os dados da questão para o `service-worker.js`.
-5. `service-worker.js` lê as chaves em `chrome.storage.sync`, monta o prompt usando `AvaPrompts`, despacha para `AvaGeminiProvider`, `AvaOpenAiProvider` ou `AvaWebAiProvider`, faz o parsing (`AvaPrompts.parseAnswerLetters` / `parseMatchingAnswer`) e devolve `{ success: true, ... }`.
+5. `service-worker.js` lê as chaves em `chrome.storage.sync`, monta o prompt usando `AvaPrompts`, despacha para `AvaGeminiProvider`, `AvaOpenAiProvider` ou `AvaWebAiProvider` (`target: 'chatgpt'` ou `'gemini'`), faz o parsing (`AvaPrompts.parseAnswerLetters` / `parseMatchingAnswer`) e devolve `{ success: true, ... }`.
 6. `runner.js` chama `adapter.applyAnswer(qData, result, autoSelect, AvaUI)`.
-7. No modo `auto_solve`, o estado `{ running, modelType, attemptId }` é salvo em `chrome.storage.local` (`avaAiAutoSolve`) para sobreviver ao recarregamento de página do Moodle ao clicar em `#mod_quiz-next-nav`, sendo limpo ao atingir `summary.php`.
+7. No modo `auto_solve`, o estado `{ running, modelType, attemptId }` é salvo em `chrome.storage.local` (`avaAiAutoSolve`) para sobreviver ao recarregamento de página do Moodle; pausas canceláveis são aplicadas entre questões e antes de clicar em `#mod_quiz-next-nav`, limpando o estado ao atingir `summary.php`.
 
 ## Como adicionar um novo LMS
 

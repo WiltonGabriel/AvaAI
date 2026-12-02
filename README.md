@@ -31,7 +31,10 @@ Extensão MV3 (Chrome e Firefox) para leitura e resolução assistida de questio
 
 1. Abra o popup da extensão e configure o **Modo de Operação** (`Destacar na tela`, `Auto-marcar` ou `100% Automático`), o modelo e as chaves de API (`Gemini` ou `OpenAI`).
 2. Acesse um questionário no portal Moodle (`/mod/quiz/attempt.php`).
-3. Use os botões flutuantes no topo direito da página para escolher o provedor de execução (**Gemini**, **GPT** ou **Web AI / ChatGPT**). O comportamento aplicado segue o modo salvo no popup (`chrome.storage.sync`), avançando até `summary.php` quando estiver no modo 100% automático.
+3. Use os 4 botões flutuantes no topo direito da página:
+   - **Gemini** / **GPT**: executam usando as respectivas APIs conforme o modo salvo no popup.
+   - **Web AI**: abre um menu para escolher **ChatGPT Web** ou **Gemini Web**, enviando o prompt pela aba web logada (sem chave de API).
+   - **Auto**: abre um menu para iniciar o modo **100% Automático** (`Gemini API`, `ChatGPT API`, `Gemini Web` ou `ChatGPT Web`), com pausas cadenciadas antes de avançar páginas até `summary.php`.
 
 ## Verificação
 
