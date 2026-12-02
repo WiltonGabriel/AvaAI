@@ -23,18 +23,18 @@ src/
 │   └── runner.js         # Orquestração da página, estado persistente e navegação
 └── popup/
     ├── popup.html        # Formulário de configuração
-    └── popup.js          # Leitura/gravação em chrome.storage.local
+    └── popup.js          # Leitura/gravação em chrome.storage.sync
 ```
 
 ## Fluxo de execução
 
 1. `runner.js` resolve o adaptador ativo via `AvaAdapters.resolve(window.location, document)`.
-2. Em páginas de tentativa (`isQuestionPage`), `AvaUI.mountToolbar` injeta os botões **Sugerir**, **Marcar página** e **Auto-resolver**.
-3. Ao acionar uma ação, `runner.js` coleta as questões via `adapter.getQuestions(document)` e imagens via `adapter.extractImages(qData)`.
-4. `runner.js` monta o prompt usando `AvaPrompts` e envia `chrome.runtime.sendMessage({ action: 'askAI', ... })`.
-5. `service-worker.js` despacha para `AvaGeminiProvider`, `AvaOpenAiProvider` ou `AvaWebAiProvider`.
-6. O resultado retorna ao `runner.js`, que aplica o parsing (`AvaPrompts.parseAnswerLetters` / `parseMatchingAnswer`) e chama `adapter.applyAnswer(qData, result, autoSelect, AvaUI)`.
-7. No modo **Auto-resolver**, o estado `{ running, modelType, attemptId }` é salvo em `chrome.storage.local` (`avaAiAutoSolve`) para sobreviver ao recarregamento de página do Moodle ao clicar em `#mod_quiz-next-nav`, sendo limpo ao atingir `summary.php`.
+2. Em páginas de tentativa (`isQuestionPage`), `AvaUI.mountToolbar` injeta os 3 botões de provedor (**Gemini**, **GPT** e **Web AI / ChatGPT**). O modo de operação (`suggest`, `auto_fill` ou `auto_solve`) e as chaves de API são lidos de `chrome.storage.sync`.
+3. Ao acionar um provedor (ou na execução automática ao abrir a página, se habilitada), `runner.js` coleta as questões via `adapter.getQuestions(document)` e imagens via `adapter.extractImages(qData)`.
+4. `runner.js` envia `chrome.runtime.sendMessage({ action: 'getAnswer', ... })` com os dados da questão para o `service-worker.js`.
+5. `service-worker.js` lê as chaves em `chrome.storage.sync`, monta o prompt usando `AvaPrompts`, despacha para `AvaGeminiProvider`, `AvaOpenAiProvider` ou `AvaWebAiProvider`, faz o parsing (`AvaPrompts.parseAnswerLetters` / `parseMatchingAnswer`) e devolve `{ success: true, ... }`.
+6. `runner.js` chama `adapter.applyAnswer(qData, result, autoSelect, AvaUI)`.
+7. No modo `auto_solve`, o estado `{ running, modelType, attemptId }` é salvo em `chrome.storage.local` (`avaAiAutoSolve`) para sobreviver ao recarregamento de página do Moodle ao clicar em `#mod_quiz-next-nav`, sendo limpo ao atingir `summary.php`.
 
 ## Como adicionar um novo LMS
 
@@ -53,5 +53,5 @@ src/
 ## Como adicionar um novo provedor de IA
 
 1. Crie `src/providers/<provider>.js` expondo `ask({ prompt, systemPrompt, apiKey, model, images })` (ou parâmetros específicos).
-2. Importe via `importScripts` em `src/background/service-worker.js` e adicione o roteamento no listener `askAI`.
+2. Importe via `importScripts` em `src/background/service-worker.js` e adicione o roteamento no handler `handleGetAnswer` (ação `getAnswer`).
 3. Adicione a opção correspondente em `src/popup/popup.html` e `src/popup/popup.js`.
