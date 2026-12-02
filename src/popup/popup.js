@@ -2,7 +2,6 @@ const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const solveModeSelect = document.getElementById('solveMode');
-  const autoRunOnLoadCheckbox = document.getElementById('autoRunOnLoad');
   const geminiApiKeyInput = document.getElementById('geminiApiKey');
   const geminiModelSelect = document.getElementById('geminiModel');
   const openAiApiKeyInput = document.getElementById('openAiApiKey');
@@ -15,14 +14,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const settings = await chrome.storage.sync.get([
     'solveMode',
-    'autoRunOnLoad',
     'geminiApiKey',
     'geminiModel',
     'openAiApiKey',
   ]);
 
   solveModeSelect.value = settings.solveMode === 'auto_fill' ? 'auto_fill' : 'suggest';
-  autoRunOnLoadCheckbox.checked = Boolean(settings.autoRunOnLoad);
   if (settings.geminiApiKey) geminiApiKeyInput.value = settings.geminiApiKey;
   if (settings.openAiApiKey) openAiApiKeyInput.value = settings.openAiApiKey;
 
@@ -35,7 +32,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       await chrome.storage.sync.set({
         solveMode: solveModeSelect.value === 'auto_fill' ? 'auto_fill' : 'suggest',
-        autoRunOnLoad: autoRunOnLoadCheckbox.checked,
         geminiApiKey: geminiApiKeyInput.value.trim(),
         geminiModel: geminiModelSelect.value || DEFAULT_GEMINI_MODEL,
         openAiApiKey: openAiApiKeyInput.value.trim(),

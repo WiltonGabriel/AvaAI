@@ -47,19 +47,6 @@
     .test-status.show { opacity: 1; }
     .test-status.ok { color: #1a7f37; }
     .test-status.fail { color: #cf222e; }
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 8px 10px;
-      background: #f6f8fa;
-      border: 1px solid #d0d7de;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .checkbox-row .checkbox-label { font-size: 12px; font-weight: 600; display: block; }
-    .checkbox-row .checkbox-hint { font-size: 11px; color: #57606a; display: block; margin-top: 2px; }
     .save-btn {
       width: 100%;
       padding: 9px;
@@ -90,14 +77,6 @@
       <option value="auto_fill">Auto-marcar (sem avançar página)</option>
     </select>
   </div>
-
-  <label class="checkbox-row" for="autoRunOnLoad">
-    <input type="checkbox" id="autoRunOnLoad">
-    <span>
-      <span class="checkbox-label">Ler questão automaticamente ao abrir</span>
-      <span class="checkbox-hint">Consulta o Gemini automaticamente ao carregar a página da questão.</span>
-    </span>
-  </label>
 
   <div class="field">
     <label for="geminiApiKey">Gemini API Key (Google AI Studio)</label>

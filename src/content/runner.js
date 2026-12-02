@@ -209,17 +209,6 @@
       }
       return;
     }
-
-    const syncSettings = await chrome.storage.sync.get({ autoRunOnLoad: false, solveMode: 'suggest' });
-    if (syncSettings.autoRunOnLoad) {
-      const pageMode = syncSettings.solveMode === 'auto_fill' ? 'auto_fill' : 'suggest';
-      try {
-        await runPageSolve(adapter, 'gemini', pageMode);
-      } catch (err) {
-        root.AvaUI.showToast('AvaAI: ' + err.message);
-        root.AvaUI.hideToastAfter(5000);
-      }
-    }
   }
 
   if (document.readyState === 'loading') {
