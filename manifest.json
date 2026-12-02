@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "AvaAI",
+  "version": "1.0.0",
+  "description": "Modular quiz assistant for Moodle and AVA portals (Chrome & Firefox).",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "avaai@local.extension",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*/mod/quiz/*",
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/mod/quiz/*"
+      ],
+      "js": [
+        "src/core/prompts.js",
+        "src/core/media.js",
+        "src/adapters/registry.js",
+        "src/adapters/moodle.js",
+        "src/content/ui.js",
+        "src/content/runner.js"
+      ],
+      "css": [
+        "styles/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
