@@ -55,3 +55,7 @@ src/
 1. Crie `src/providers/<provider>.js` expondo `ask({ prompt, systemPrompt, apiKey, model, images })` (ou parâmetros específicos).
 2. Importe via `importScripts` em `src/background/service-worker.js` e adicione o roteamento no handler `handleGetAnswer` (ação `getAnswer`).
 3. Adicione a opção correspondente em `src/popup/popup.html` e `src/popup/popup.js`.
+
+---
+
+Inspirado conceitualmente no projeto [NetAIcad](https://github.com/misterzaidxpy/NetAIcad).
