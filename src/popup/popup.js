@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     'openAiApiKey',
   ]);
 
-  solveModeSelect.value = settings.solveMode || 'suggest';
+  solveModeSelect.value = settings.solveMode === 'auto_fill' ? 'auto_fill' : 'suggest';
   autoRunOnLoadCheckbox.checked = Boolean(settings.autoRunOnLoad);
   if (settings.geminiApiKey) geminiApiKeyInput.value = settings.geminiApiKey;
   if (settings.openAiApiKey) openAiApiKeyInput.value = settings.openAiApiKey;
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   saveBtn.addEventListener('click', async () => {
     try {
       await chrome.storage.sync.set({
-        solveMode: solveModeSelect.value || 'suggest',
+        solveMode: solveModeSelect.value === 'auto_fill' ? 'auto_fill' : 'suggest',
         autoRunOnLoad: autoRunOnLoadCheckbox.checked,
         geminiApiKey: geminiApiKeyInput.value.trim(),
         geminiModel: geminiModelSelect.value || DEFAULT_GEMINI_MODEL,

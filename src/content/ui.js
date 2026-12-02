@@ -195,8 +195,6 @@
         [
           { label: 'Gemini (API)', value: 'gemini' },
           { label: 'ChatGPT (API)', value: 'gpt' },
-          { label: 'Gemini Web', value: 'gemini-web' },
-          { label: 'ChatGPT Web', value: 'chatgpt-web' },
         ],
         (selectedModel) => onAutoStart(selectedModel)
       );

@@ -29,7 +29,7 @@ src/
 ## Fluxo de execução
 
 1. `runner.js` resolve o adaptador ativo via `AvaAdapters.resolve(window.location, document)`.
-2. Em páginas de tentativa (`isQuestionPage`), `AvaUI.mountToolbar` injeta 4 botões flutuantes: **Gemini**, **GPT**, **Web AI** (menu entre `ChatGPT Web` e `Gemini Web`) e **Auto** (menu para iniciar o modo `auto_solve` escolhendo `Gemini (API)`, `ChatGPT (API)`, `Gemini Web` ou `ChatGPT Web`). O modo padrão dos botões diretos e as chaves de API são lidos de `chrome.storage.sync`.
+2. Em páginas de tentativa (`isQuestionPage`), `AvaUI.mountToolbar` injeta 4 botões flutuantes: **Gemini**, **GPT**, **Web AI** (menu entre `ChatGPT Web` e `Gemini Web`) e **Auto (⚡)** (gatilho explícito do modo `auto_solve` escolhendo `Gemini (API)` ou `ChatGPT (API)`). O modo dos botões de página única (`suggest` ou `auto_fill`) e as chaves de API são lidos de `chrome.storage.sync`.
 3. Ao acionar um provedor (ou na execução automática ao abrir a página, se habilitada), `runner.js` coleta as questões via `adapter.getQuestions(document)` e imagens via `adapter.extractImages(qData)`.
 4. `runner.js` envia `chrome.runtime.sendMessage({ action: 'getAnswer', ... })` com os dados da questão para o `service-worker.js`.
 5. `service-worker.js` lê as chaves em `chrome.storage.sync`, monta o prompt usando `AvaPrompts`, despacha para `AvaGeminiProvider`, `AvaOpenAiProvider` ou `AvaWebAiProvider` (`target: 'chatgpt'` ou `'gemini'`), faz o parsing (`AvaPrompts.parseAnswerLetters` / `parseMatchingAnswer`) e devolve `{ success: true, ... }`.

@@ -70,7 +70,8 @@
   async function runPageSolve(adapter, modelType, modeOverride = null) {
     localStopRequested = false;
     const settings = await chrome.storage.sync.get({ solveMode: 'suggest' });
-    const solveMode = modeOverride || settings.solveMode || 'suggest';
+    const storedPageMode = settings.solveMode === 'auto_fill' ? 'auto_fill' : 'suggest';
+    const solveMode = modeOverride || storedPageMode;
     const autoSelect = solveMode === 'auto_fill' || solveMode === 'auto_solve';
     const autoAdvance = solveMode === 'auto_solve';
 
@@ -210,9 +211,10 @@
     }
 
     const syncSettings = await chrome.storage.sync.get({ autoRunOnLoad: false, solveMode: 'suggest' });
-    if (syncSettings.autoRunOnLoad && syncSettings.solveMode !== 'auto_solve') {
+    if (syncSettings.autoRunOnLoad) {
+      const pageMode = syncSettings.solveMode === 'auto_fill' ? 'auto_fill' : 'suggest';
       try {
-        await runPageSolve(adapter, 'gemini', syncSettings.solveMode);
+        await runPageSolve(adapter, 'gemini', pageMode);
       } catch (err) {
         root.AvaUI.showToast('AvaAI: ' + err.message);
         root.AvaUI.hideToastAfter(5000);
